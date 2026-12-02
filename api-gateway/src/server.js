@@ -53,6 +53,16 @@ app.use(
   })
 );
 
+// Delivery Service
+app.use(
+  "/api/deliveries",
+  createProxyMiddleware({
+    target: process.env.DELIVERY_SERVICE_URL || "http://localhost:5003",
+    changeOrigin: true,
+    pathRewrite: (path, req) => req.originalUrl
+  })
+);
+
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, () => {
